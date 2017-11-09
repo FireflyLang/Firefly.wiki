@@ -2,7 +2,7 @@ Loops are very simple, but have some interesing tricks that can be used on them,
 
 # Next element please
 
-A good name for a feature, this allows the forward inside foreach loops, but only for `Array`, `Iterable` and `Iterator`:
+A good name for a feature, this allows to forward inside foreach loops, but only for `Array`, `Iterable` and `Iterator`:
 
 ```firefly
 fun getOptions(input: String): List<String> {
