@@ -10,7 +10,7 @@ class Entry {
 }
 
 fun allEntries(entry: Entry): List<Entry> {
-  return [entry.. | _?]
+  return [entry, entry.next.. | _?]
 }
 ```
 
