@@ -4,7 +4,7 @@ enum Color {
 }
 ```
 
-Also Firefly enums may have parameters in both:
+Also Firefly enums may have parameters:
 
 ```
 enum Color(val rgb: Int) {
