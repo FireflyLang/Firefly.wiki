@@ -23,7 +23,7 @@ enum Option<T> {
 
 ## Java compatibility
 
-Firefly enums are compiled in `@Compat` mode by default, this means that the compiler should transform the declaration to be more compatible with Java without losing `Type safety` and other important things, this declaration:
+Firefly enums are compiled in `@Compat` mode by default, this means that the compiler should transform the declaration to be more compatible with Java without losing `Type safety`, losing semantics, and other important things, this declaration:
 
 ```
 enum Option<T> {
@@ -59,12 +59,29 @@ public class Some<T> extends Option<T> {
     public T getValue() {
         return this.value;
     }
+
+    public int hashCode() { 
+        return Objects.hashCode(this.getValue()); 
+    }
+
+    public Object equals(Object o) {
+        return o instanceof Some<?> && Objects.equals(this.getValue(), ((Some) o).getValue());
+    }
+
 }
 
 @EConst(owner = Option.class, const = "None")
 public class None extends Option {
     static final None INSTANCE = new None();
     private None() {}
+
+    public int hashCode() { 
+        return super.hashCode(); 
+    }
+
+    public Object equals(Object o) {
+        return o instanceof None && this == o;
+    }
 }
 ```
 
@@ -72,8 +89,19 @@ public class None extends Option {
 
 But we have another compilation mode, the `@Conservative`, this mode conserves the original structure as much as possible, but have too much disadvantages:
 
-- Generated code is valid at bytecode level, but from Java context, all types will looks like erased
-- There is factory methods that creates new enum instances, this breaks Java enum semantics and is unexpected behavior
+- Generated code is valid at bytecode level and from Java context, but things get a bit weird...
+- There is factory methods that creates new enum instances, this breaks Java enum semantics and have an unexpected behavior.
 - `ordinal` always return the same number for `Some` instances, regardless wrapped value.
 - `values` method will return `Some(None)` (yes) and `None`.
 - `Some` will be available as enum constant, but the value is `Some(None)`.
+- `Object.equals` is not implemented
+- `Object.hashCode` is not implemented
+
+Note that `@Conservative` is annotated with `@Warning`, so compiler will warn about use of `@Conservative`. Conservative should only be used when really needed.
+
+Kores have a test with a similar code that will be generated in this mode: 
+
+- [FireEnumTest](https://github.com/JonathanxD/Kores-BytecodeWriter/blob/version/4.0.0/src/test/java/com/github/jonathanxd/kores/test/asm/FireEnumTest.java)
+- [Disassembled Option](https://github.com/JonathanxD/Kores-BytecodeWriter/blob/version/4.0.0/src/test/resources/disassembled/FireEnumTest_Option_Result.class.disassembled)
+- [Disassembled Some](https://github.com/JonathanxD/Kores-BytecodeWriter/blob/version/4.0.0/src/test/resources/disassembled/FireEnumTest_Some_Result.class.disassembled)
+- [Disassembled None](https://github.com/JonathanxD/Kores-BytecodeWriter/blob/version/4.0.0/src/test/resources/disassembled/FireEnumTest_None_Result.class.disassembled)
