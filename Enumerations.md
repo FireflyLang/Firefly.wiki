@@ -23,7 +23,7 @@ enum Option<T> {
 
 ## Java compatibility
 
-Firefly enums are compiled in `@Compat` mode by default, this means that the compiler should transform the declaration to be more compatible with Java without losing `Type safety`, losing semantics, and other important things, this declaration:
+Firefly enums are compiled in `@Compat` mode by default, this means that the compiler should transform the declaration to be more compatible with Java without losing `Type safety`, breaking semantics, and losing other important things, this declaration:
 
 ```
 enum Option<T> {
