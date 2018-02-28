@@ -127,6 +127,7 @@ fun <E> remove(from: Collection<E>, element: E): Boolean
 }
 ```
 
+The first type variable (pair of *NAME* and *TYPE*) of a rule is the receiver, others type variables are arguments of the rule, and appear before normal arguments.
+
 **Note: The code above is only an example, you should not enforce that an element is present on a collection to remove it.**
 
-The first type variable (pair of *NAME* and *TYPE*) of a rule is the receiver, others type variables are arguments of the rule, and appear before normal arguments.
