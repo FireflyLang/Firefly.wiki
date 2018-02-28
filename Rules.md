@@ -11,7 +11,7 @@ interface List<T> {
 }
 ```
 
-Compiler will ensure that `get(int)` will never be called with a negative number, also if the value is not implicitly or explicitly checked against a rule, an explicit check must be made. Examples:
+Compiler will ensure that `get(int)` will never be called with a negative number, also if the value is neither implicitly nor explicitly checked against a rule, an explicit check must be made. Examples:
 
 Valid:
 ```firefly
