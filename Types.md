@@ -20,6 +20,16 @@ fun printSizedElements<T: SizedSequence>(seq: T) {
 }
 ```
 
+```
+class MyList<E> {
+  ...
+  val size: Int
+  ...
+}
+
+printSize(myList)
+```
+
 As Type:
 
 ```
