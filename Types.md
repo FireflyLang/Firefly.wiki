@@ -1,4 +1,4 @@
-Types are part of generic system, you may use them to define which methods, fields, type variables that you expect to be present in the input value, and/or to define the hierarchy of expected value.
+Types are part of generic system, you may use them to define which methods, fields, type variables you expect to be present in the input value, and/or to define the hierarchy of expected value.
 
 ```
 type Sized {
