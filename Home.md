@@ -1,5 +1,5 @@
 ```firefly
 fun main(args) {
-    println("General purpose programming language that runs on JVM.")
+    println("Everything I wanted now is real")
 }
 ```
