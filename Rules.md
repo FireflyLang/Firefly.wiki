@@ -79,3 +79,35 @@ fun main(args) {
 
 }
 ```
+
+## Writing your own rules
+
+First of all, you need to know that rules, from the point of view of FireflyLang, are types too, and the values that matches these rules are values of these types, from the point of view of others JVM Languages, rules are nothing, so there is no compile-time check for them, but FireflyCompiler generates bytecode verifications, so at runtime, rules are always enforced.
+
+### Rule definition
+
+```
+rule RULENAME<NAME: TYPE>(ARGUMENTS)* { VERIFICATION }
+```
+
+- `RULENAME` 
+  - Name of the rule.
+- `NAME`
+  - Name of generic declaration, this will be used as the value to check against the rule.
+- `TYPE`
+  - Type of value that rule validates.
+- `ARGUMENTS` 
+  - Optional arguments. `*` means that `(` and `)` can be omitted if there is no argument.
+- `VERIFICATION` 
+  - Logic that validates the value (must return a `boolean`).
+
+Examples:
+
+```
+rule ValidFullname<T: String> { T.split(" ").all { _[0].isUpperCase() } }
+rule Between<T: Comparable>(start: T, end: T) { T >= start && T <= end }
+rule Negative<T: Int> { T < 0 }
+rule Positive<T: Int> { T > 0 }
+rule ZeroOrPositive<T: Int> { T == 0 || T is Positive }
+rule ZeroOrNegative<T: Int> { T == 0 || T is Negative }
+```
