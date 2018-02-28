@@ -97,7 +97,7 @@ rule RULENAME<NAME: TYPE>(ARGUMENTS)* { VERIFICATION }
 - `TYPE`
   - Type of value that rule validates.
 - `ARGUMENTS` 
-  - Optional arguments. `*` means that `(` and `)` can be omitted if there is no argument.
+  - Optional arguments. `*` means that `(` and `)` may be omitted if there is no argument.
 - `VERIFICATION` 
   - Logic that validates the value (must return a `boolean`).
 
@@ -111,3 +111,22 @@ rule Positive<T: Int> { T > 0 }
 rule ZeroOrPositive<T: Int> { T == 0 || T is Positive }
 rule ZeroOrNegative<T: Int> { T == 0 || T is Negative }
 ```
+
+You may also define more than one pair of NAME and TYPE (Type variable), just like normal classes:
+
+```
+type Collection<T> {
+    contains(T): Boolean
+}
+
+rule Contains<T: Collection<E>, E> { T.contains(E) }
+
+fun <E> remove(from: Collection<E>, element: E): Boolean 
+                                               where from: Contains(element) {
+    ...
+}
+```
+
+**Note: The code above is only an example, you should not enforce that an element is present on a collection to remove it.**
+
+The first type variable (pair of *NAME* and *TYPE*) of a rule is the receiver, others type variables are arguments of the rule, and appear before normal arguments.
