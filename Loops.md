@@ -105,3 +105,13 @@ fun getOptions(input: String): List<String> {
   }
 }
 ```
+
+# Function
+
+You may also use `for` function:
+
+```
+[0..9].for {
+    println(_)
+}
+```
