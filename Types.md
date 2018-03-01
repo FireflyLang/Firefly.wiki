@@ -10,7 +10,7 @@ type SizedSequence<T: Sized> {
 }
 
 fun printSize<T: Sized>(sized: T) { 
-    println(size.size) 
+    println(sized.size) 
 }
 
 fun printSizedElements<T: SizedSequence>(seq: T) { 
