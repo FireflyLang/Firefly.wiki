@@ -1,6 +1,6 @@
 Firefly have a hybrid type system, also the language have implicit types.
 
-Implict type example:
+# Implict types
 
 ```firefly
 fun parseInput(input) {
