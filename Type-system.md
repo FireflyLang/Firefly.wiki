@@ -1,6 +1,6 @@
-Firefly have a "hybrid" type system, you can have both dynamic and static types, compiler sometimes can "improve" dynamic code compiling it to static.
+Firefly have a hybrid type system, also the language have implicit types.
 
-Example:
+Implict type example:
 
 ```firefly
 fun parseInput(input) {
@@ -16,7 +16,7 @@ fun parseOption(option) {
 }
 ```
 
-The compiler can infer that `input` is a sequence of characters because we invoked `chars`, and infer that `option` is a character because we compared it to character `d`, so this code above will be compiled as:
+The compiler will infer `CharSequence` type to `input` argument and infer `Char` to `option` argument. The code above is equal to:
 
 ```firefly
 fun parseInput(input: CharSequence) {
