@@ -31,8 +31,7 @@ fun change(current: UserName, new: UserName): Result<Operation, Error> =
       User -> 
         some(user).and()
           .set(_.username).to(new)
-      
-  .ok(Operation(Change(UserName, from=current, to=new)))
+          .ok(Operation(Change(UserName, from=current, to=new)))
           .fail(Error())
       () -> fail(NotFound(User, By(UserName(current))))
     )
