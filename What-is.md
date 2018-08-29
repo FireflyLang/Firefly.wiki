@@ -1,3 +1,3 @@
-Firefly is a general purpose programming language.
+Firefly is a fun general purpose programming language.
 
-Slogan: Everything I wanted now is real.
+Slogan: Have fun with fireflies.
