@@ -1,6 +1,6 @@
-In Firefly we have two ways to represent the absence of a value, first is with `Option` type and Nullable notation (`?`), the second is with Union types, using empty tuple as possibility (`()`). But, which one is better?
+In Firefly we have two ways to represent the absence of a value, first is with `Option` type and Optional/Nullable notation (`?`), the second is with Union types, using empty tuple as possibility (`()`). But, which one is better?
 
-First, you should understand that Nullable notation after a type represents an `Option` implicitly.
+First, you should understand that Optional/Nullable notation after a type represents an `Option` implicitly.
 
 Now let dive into examples that use both of them:
 
