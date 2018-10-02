@@ -151,7 +151,7 @@ class Vector<T, S: 'Int>(private val array: Array<T>) {
   fun get(index: Int): T where index: Between(0, S-1) = array.get(index)
 
   fun set(index: Int, T): T where index: Between(0, S-1) =
-    array.set(index)
+    array.set(index, T)
 
   fun +(T): Vector<T, S + 1> =
       Vector.new(this.array + _)
