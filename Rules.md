@@ -131,3 +131,63 @@ The first type variable (pair of *NAME* and *TYPE*) of a rule is the receiver, o
 
 **Note: The code above is only an example, you should not enforce that an element is present on a collection to remove it.**
 
+## Safe index access with ruled
+
+Now we will show how to write a vector with safe index access.
+
+#### Declarations
+
+```firefly
+rule Between<T: Comparable>(start: T, end: T) { T >= start && T <= end }
+
+class Vector<T, S: 'Int>(private val array: Array<T>) {
+  
+  fun <T> new(): Vector<T, 0> =
+      Array.new(0)
+
+  fun <T> new(T): Vector<T, 1> =
+      Array.new(1, _)
+
+  fun get(index: Int): T where index: Between(0, S-1) = array.get(index)
+
+  fun set(index: Int, T): T where index: Between(0, S-1) =
+    array.set(index)
+
+  fun +(T): Vector<T, S + 1> =
+      Vector.new(this.array + _)
+
+  fun -(T): Vector<T, S - 1> =
+      Vector.new(this.array + _)
+  
+  fun :(): Seq<T> = this.array.toSeq()
+
+  fun [](index: Int) = this.get(index)
+}
+```
+
+#### Usage
+
+Lets see what happens if we tries to access an element at the index 0 of a empty vector.
+
+Code:
+```firefly
+val names = Vector.new<String>() // Vector<String, 0>
+names[0]
+```
+
+Output:
+```
+Error: Value `0` of type `Int` does not follow `Between(0, -1)` rule.
+```
+
+But this code works:
+
+```firefly
+val names = Vector.new() + "Firefly" + "Rules" // Vector<String, 2>
+names[0]
+names[1]
+```
+
+We could also improve our rule to achieve better error messages...
+
+**TODO**
