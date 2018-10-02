@@ -131,7 +131,7 @@ The first type variable (pair of *NAME* and *TYPE*) of a rule is the receiver, o
 
 **Note: The code above is only an example, you should not enforce that an element is present on a collection to remove it.**
 
-## Safe index access with ruled
+## Safe index access with rules
 
 Now we will show how to write a vector with safe index access.
 
