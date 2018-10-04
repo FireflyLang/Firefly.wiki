@@ -9,6 +9,6 @@ fun main() {
 }
 ```
 
-In these scenarios, a human could easily identify that `1` does not exceeds `numbers2` size, but compiler couldn't and there is not way to bypass this check. A simple way to workaround that is to use option operator (`?`), this will generate a Rule check and give you a `Result<T, RuleNotSatisfied>` object to work with.
+In these scenarios, a human could easily identify that `1` does not exceeds `numbers2` size, but compiler couldn't and there is no way to bypass this check. A simple way to workaround that is to use option operator (`?`), this will generate a Rule check and give you a `Result<T, RuleNotSatisfied>` object to work with.
 
 **TODO**
