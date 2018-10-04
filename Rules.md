@@ -143,10 +143,10 @@ rule Between<T: Comparable>(start: T, end: T) { T >= start && T <= end }
 class Vector<T, S: 'Int>(private val array: Array<T>) {
   
   fun <T> new(): Vector<T, 0> =
-      Array.new(0)
+      new(Array.new(0))
 
   fun <T> new(T): Vector<T, 1> =
-      Array.new(1, _)
+      new(Array.new(1, _))
 
   fun get(index: Int): T where index: Between(0, S-1) = array.get(index)
 
@@ -157,7 +157,7 @@ class Vector<T, S: 'Int>(private val array: Array<T>) {
       Vector.new(this.array + _)
 
   fun -(T): Vector<T, S - 1> =
-      Vector.new(this.array + _)
+      Vector.new(this.array - _)
   
   fun :(): Seq<T> = this.array.toSeq()
 
