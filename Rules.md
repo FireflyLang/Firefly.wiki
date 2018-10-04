@@ -131,6 +131,10 @@ The first type variable (pair of *NAME* and *TYPE*) of a rule is the receiver, o
 
 **Note: The code above is only an example, you should not enforce that an element is present on a collection to remove it.**
 
+## Custom rule messages
+
+**TODO**
+
 ## Safe index access with rules
 
 Now we will show how to write a vector with safe index access.
@@ -188,6 +192,16 @@ names[0]
 names[1]
 ```
 
-We could also improve our rule to achieve better error messages...
+We could also improve our rule to achieve better error messages or use `InRange` rule, example:
 
+```firefly
+...
+  fun get(index: Int): T where index: InRange(0, S) = array.get(index)
+```
+
+Trying to access a out of bounds index would result in following error:
+
+```
+Range(0, 0) does not contains value 5.
+```
 **TODO**
