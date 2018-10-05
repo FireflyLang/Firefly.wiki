@@ -9,6 +9,24 @@ fun main() {
 }
 ```
 
-In these scenarios, a human could easily identify that `1` does not exceeds `numbers2` size, but compiler couldn't and there is no way to bypass this check. A simple way to workaround that is to use option operator (`?`), this will generate a Rule check and give you a `Result<T, RuleNotSatisfied>` object to work with.
+In these scenarios, a human could easily identify that `1` does not exceeds `numbers2` size, but compiler couldn't and there is no way to bypass this check, this leads to codes like that one:
+
+```firefly
+val values = ...
+val position = request("position")
+if (position is Positive && values is Vec<*, position + 1>) {
+  val value = values[position] // *
+}
+```
+
+**Note that we check `values` against `Vec<*, position + 1>`, that works because a `Vec<*, 1>` fits into a `Vec<*, 2>`, so the compiler could safely assume that other rules validation still valid. That is not possible in all cases, compiler does some tricks to ensure correctness in those cases.**
+
+A simple way to workaround that is to use option operator (`?`), this will generate a Rule check and give you a `Result<T, RuleNotSatisfied>` object to work with, let's se the same code using option operator.
+
+```firefly
+val values = ...
+val position = request("position")
+val value = values[position]? //Result<*, RuleNotSatisfied>
+```
 
 **TODO**
