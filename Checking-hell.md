@@ -21,7 +21,7 @@ if (position is Positive && values is Vec<*, position + 1>) {
 
 **Note that we check `values` against `Vec<*, position + 1>`, that works because a `Vec<*, 1>` fits into a `Vec<*, 2>`, so the compiler could safely assume that all validations that applies to `Vec<*, 1>` consistently applies to `Vec<*, 2>`. That is not possible in all cases, compiler does some tricks to ensure correctness, we will talk more about that in __compiler secrets__ session.**
 
-A simple way to workaround that is to use option operator (`?`), this will generate a Rule check and give you a `Result<T, RuleNotSatisfied>` object to work with, let's se the same code using option operator.
+A simple way to workaround that is to use option operator (`?`), this will generate a Rule check and give you a `Result<T, RuleNotSatisfied>` object to work with, let's rewrite the same code using option operator.
 
 ```firefly
 val values = ...
