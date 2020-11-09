@@ -106,5 +106,61 @@ In the first case, Firefly could create specialized versions of `move` which wil
 
 In the second case, Firefly will only create specialized versions of `move` if types is used within same project (because firefly could analyze usages before compiling the code).
 
+### Aliased types
+
+In Firefly, types are not directly implemented, so they does not really exists at the runtime. Because of this behavior, returning a `type` in a function will fail to compile, for example:
+
+```firefly
+type Ord {
+    //...
+}
+
+class OrdWrapper {
+    fun value(): Ord // Fails to compile: could not concretize `Ord` type.
+}
+
+val ords: list<Ord>() // Fails to compile: could not concretize `Ord` type.
+```
+
+In these cases, you could define a concrete type to represent your type, for example:
+
+```firefly
+type Ord = Int {
+    // ...
+}
+```
+
+Note that, when concretized, the final type will be an `Int`, this means that your type must either have a function which returns an Int or implement `concretize` method, as the following:
+
+```firefly
+type Ord = Int {
+    fun concretize(): Ord = 0
+}
+```
+
+But you can't revert this operation, when it is done, it is done, unless you have an `unconcretize` implementation.
+
+#### Using a type in lists
+
+Because of that, it may be hard to directly use type on lists, for `Ord` type for example, it does not have an `unconcretize` implementation, so you will be left with an int value, which may be meaningless for your code, to solve this, you could use `Wrappers` or Generic Types, the last one is the more recommended, for example:
+
+```firefly
+fun hashAll<E: Hash>(list: List<E>): Hash {
+    //... your code
+}
+
+fun createListWithHashableTypes<E: Hash>() = list<E>()
+
+// Or using wrapper, which I think that is really really really ... bad:
+class HashWrapper<E: Hash> {
+    val value: E
+}
+
+fun createListWithHashableTypes() = list<HashWrapper<?>>()
+```
+
+This will allow you to store types that directly or indirectly implements the specified type, without leading to compilation errors.
+
 ### Single function types are functions
+
 **TODO**
