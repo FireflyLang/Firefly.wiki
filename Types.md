@@ -138,7 +138,7 @@ type Ord = Int {
 }
 ```
 
-But you can't revert this operation, when it is done, it is done, unless you have an `unconcretize` implementation.
+But you cannot revert this operation, when it is done, it is done, unless you have an `unconcretize` implementation.
 
 #### Using a type in lists
 
@@ -160,6 +160,20 @@ fun createListWithHashableTypes() = list<HashWrapper<?>>()
 ```
 
 This will allow you to store types that directly or indirectly implements the specified type, without leading to compilation errors.
+
+Note that, even when using Generic Types, you could not provide the type itself to fill the generic type, so the following is not allowed:
+
+```firefly
+val list = createListWithHashableTypes<Hash>()
+```
+
+Because, in this case, the `Hash` type could not be concretized (actually it can, to an Int value, but the operation cannot be reverted). You need to provide a concrete type in this case, it is the same as using a `Function` to fill generic parameter, for example:
+
+```firefly
+val list = createListWithHashableTypes<fun(): Int>()
+```
+
+You cannot revert the operation after the function is applied.
 
 ### Single function types are functions
 
