@@ -99,7 +99,7 @@ Step 3: (b - a) -> X
 Step 4: (U * X) -> U
 ```
 
-When the Left side of the operator trait is absent, it defaults to the left side, so `Add<B>` corresponds to `? + B -> B`, while `Add<B, Y>` corresponds to `? + B -> Y`.
+When the **right side** of the operator trait is absent, it defaults to the **left side**, so `Add<B>` corresponds to `? + B -> B`, while `Add<B, Y>` corresponds to `? + B -> Y`.
 
 **TODO**
 
