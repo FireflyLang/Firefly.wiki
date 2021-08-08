@@ -1,4 +1,4 @@
-Firefly supports multi-dispatch through `@MultiDispatch` annotation. By annotation functions with this annotation, you inform the compilar to generate `switch-case` branches to select the correct function to handle an invocation, for example:
+Firefly supports multi-dispatch through `@MultiDispatch` annotation. By annotation functions with this annotation, you inform the compiler to generate `switch-case` branches, which selects the correct function to handle the invocation, for example:
 
 ```firefly
 @MultiDispatch
